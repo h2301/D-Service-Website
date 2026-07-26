@@ -171,7 +171,7 @@
             rgba(255, 255, 255, 0.82) 42%,
             rgba(255, 255, 255, 0.35) 100%
           ),
-          url("img/final-hero-cover.png");
+       url("./img/final-hero-cover.webp");
         background-size: cover;
         background-repeat: no-repeat;
         background-position: center right;
@@ -864,6 +864,12 @@
       href="apple-icon-180x180.png"
     />
     <link rel="manifest" href="manifest.json" />
+  <link
+  rel="preload"
+  as="image"
+  href="./img/final-hero-cover.webp"
+  fetchpriority="high"
+/>
   </head>
 
   <body>
@@ -884,8 +890,15 @@
     </div>
     <header class="header">
       <div class="logo-container">
-        <img class="logo" src="./final-Logo.png" alt="D.Service Logo" />
-      </div>
+<img
+  class="logo"
+  src="./final-Logo.png"
+  alt="D.Service Logo"
+  width="300"
+  height="150"
+  decoding="async"
+  fetchpriority="high"
+/>      </div>
 
       <nav class="nav">
         <a href="#leistungen">Unsere Leistungen</a>
@@ -934,9 +947,13 @@
             <div class="service-card-inner">
               <div class="service-front">
                 <img
-                  src="img/treppenhausreinigung.png"
-                  alt="Treppenhausreinigung"
-                />
+  src="./img/treppenhausreinigung.webp"
+  alt="Treppenhausreinigung"
+  loading="lazy"
+  decoding="async"
+  width="800"
+  height="600"
+/>
                 <div class="service-front-content">
                   <h3>Treppenhausreinigung</h3>
                   <p>
@@ -963,7 +980,14 @@
           <article class="service-card" data-flip-card>
             <div class="service-card-inner">
               <div class="service-front">
-                <img src="img/bueroreinigung.png" alt="Büroreinigung" />
+               <img
+  src="./img/bueroreinigung.webp"
+  alt="Büroreinigung"
+  loading="lazy"
+  decoding="async"
+  width="800"
+  height="600"
+/>
                 <div class="service-front-content">
                   <h3>Büroreinigung</h3>
                   <p>
@@ -990,8 +1014,14 @@
           <article class="service-card" data-flip-card>
             <div class="service-card-inner">
               <div class="service-front">
-                <img src="img/gebaeudereinigung.jpg" alt="Gebäudereinigung" />
-                <div class="service-front-content">
+<img
+  src="./img/gebaeudereinigung.webp"
+  alt="Gebäudereinigung"
+  loading="lazy"
+  decoding="async"
+  width="800"
+  height="600"
+/>                <div class="service-front-content">
                   <h3>Gebäudereinigung</h3>
                   <p>
                     Umfassende Reinigungslösungen für kleine und große Objekte.
@@ -1017,9 +1047,13 @@
             <div class="service-card-inner">
               <div class="service-front">
                 <img
-                  src="img/unterhaltsreinigung.png"
-                  alt="Unterhaltsreinigung"
-                />
+  src="./img/unterhaltsreinigung.webp"
+  alt="Unterhaltsreinigung"
+  loading="lazy"
+  decoding="async"
+  width="800"
+  height="600"
+/>
                 <div class="service-front-content">
                   <h3>Unterhaltsreinigung</h3>
                   <p>
@@ -1057,7 +1091,14 @@
     <section id="ueber-uns" class="page-section">
       <div class="about-container">
         <div class="about-image">
-          <img src="img/Cover_1" alt="D.Service Reinigungsteam" />
+<img
+  src="./img/cover-1.webp"
+  alt="D.Service Reinigungsteam"
+  loading="lazy"
+  decoding="async"
+  width="1000"
+  height="1200"
+/> 
         </div>
 
         <div class="about-content">
@@ -1160,10 +1201,14 @@
       <div class="footer-container">
         <div class="footer-brand">
           <img
-            src="./final-Logo.png"
-            alt="D.Service Logo"
-            class="footer-logo"
-          />
+  src="./final-Logo.png"
+  alt="D.Service Logo"
+  class="footer-logo"
+  loading="lazy"
+  decoding="async"
+  width="300"
+  height="150"
+/>
           <p>
             Ihr zuverlässiger Partner für professionelle
             Reinigungsdienstleistungen für Privatkunden, Wohnanlagen und
