@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impressum - D.Service</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Times New Roman", Times, serif;
+        color: #102033;
+        background: #ffffff;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        width: 100%;
+        height: 110px;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(20px, 4vw, 60px);
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .logo {
+        height: clamp(90px, 9vw, 125px);
+        width: auto;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(22px, 3vw, 45px);
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: #4a5568;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .nav a:hover {
+        color: #2ea8ff;
+      }
+
+      .kontakt-btn {
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        color: #ffffff !important;
+        padding: 16px 28px;
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+        text-decoration: none;
+      }
+
+      .page-section {
+        padding: 190px clamp(20px, 4vw, 60px) 100px;
+        background: #f8fbff;
+      }
+
+      .section-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: clamp(35px, 5vw, 70px);
+        border-radius: 28px;
+        border: 1px solid #dbeafe;
+        box-shadow: 0 10px 30px rgba(46, 168, 255, 0.08);
+      }
+
+      #impressum h1 {
+        font-size: clamp(34px, 5vw, 56px);
+        margin-bottom: 30px;
+        color: #102033;
+      }
+
+      #impressum p {
+        margin-bottom: 22px;
+        max-width: 1100px;
+        font-size: clamp(18px, 2vw, 21px);
+        line-height: 1.8;
+        color: #64748b;
+      }
+
+      #impressum strong {
+        color: #102033;
+      }
+
+      #impressum a {
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      #impressum a:hover {
+        text-decoration: underline;
+      }
+
+      .back-link {
+        display: inline-flex;
+        margin-bottom: 35px;
+        color: #2563eb;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .site-footer {
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        background: #102033;
+        color: #dbeafe;
+        padding: 80px clamp(20px, 4vw, 60px) 0;
+      }
+
+      .footer-container {
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+      .footer-column h3,
+      .footer-brand p,
+      .footer-column a,
+      .footer-column p,
+      .footer-bottom p,
+      .footer-legal a {
+        letter-spacing: 0.2px;
+      }
+      .footer-brand {
+        margin-bottom: 55px;
+      }
+
+      .footer-logo {
+        height: 150px;
+        width: auto;
+        margin-bottom: 15px;
+      }
+
+      .footer-brand p {
+        max-width: 700px;
+        color: #cbd5e1;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 60px;
+        padding-bottom: 70px;
+      }
+
+      .footer-column h3 {
+        font-size: 20px;
+        margin-bottom: 18px;
+        font-weight: 700;
+      }
+
+      .footer-column a,
+      .footer-column p {
+        display: block;
+        color: #cbd5e1;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.9;
+        text-decoration: none;
+        margin-bottom: 10px;
+      }
+
+      .footer-brand p {
+        font-weight: 400;
+      }
+
+      .footer-column a:hover {
+        color: #38bdf8;
+      }
+
+      .footer-btn {
+        display: inline-flex !important;
+        width: fit-content;
+        margin-top: 15px;
+        padding: 14px 28px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        color: #ffffff !important;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(219, 234, 254, 0.18);
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 28px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+
+      .footer-bottom p {
+        color: #94a3b8;
+        font-size: 13px;
+      }
+
+      .footer-legal {
+        display: flex;
+        gap: 32px;
+      }
+
+      .footer-legal a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 13px;
+      }
+
+      .footer-legal a:hover {
+        color: #38bdf8;
+      }
+      .footer-contact-item {
+        display: flex !important;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .footer-icon {
+        width: 22px;
+        min-width: 22px;
+        height: 22px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 16px;
+        line-height: 1;
+        color: #38bdf8;
+      }
+
+      @media (max-width: 768px) {
+        .header {
+  height: 70px;
+  padding: 0 20px;
+}
+
+        .logo {
+  height: 55px;
+  width: auto;
+}
+
+        .nav {
+          display: none;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .footer-legal {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .page-section {
+          padding-top: 110px;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-icon-180x180.png">
+<link rel="manifest" href="manifest.json">
+
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="logo-container">
+        <a href="./index.html">
+          <img class="logo" src="./final-Logo.png" alt="D.Service Logo" />
+        </a>
+      </div>
+
+      <nav class="nav">
+        <a href="./index.html#leistungen">Unsere Leistungen</a>
+        <a href="./index.html#ueber-uns">Über uns</a>
+        <a href="./impressum.html">Impressum</a>
+        <a class="kontakt-btn" href="./index.html#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <section id="impressum" class="page-section">
+      <div class="section-container">
+        <a class="back-link" href="./index.html">← Zurück zur Startseite</a>
+
+        <h1>Impressum</h1>
+
+        <p>Angaben gemäß § 5 DDG</p>
+
+        <p>
+          Danujan Elayaiah - Einzelunternehmer<br />
+          Heinrich-Strunk-Straße 64<br />
+          45143 Essen
+        </p>
+
+        <p>
+          <strong>Vertreten durch:</strong><br />
+          Danujan Elayaiah
+        </p>
+
+        <p>
+          <strong>Kontakt:</strong><br />
+          Telefon: +49 176 65546014<br />
+          E-Mail:
+          <a href="mailto:info@d-service.online">info@d-service.online</a>
+        </p>
+
+        <p>
+          <strong
+            >Verbraucherstreitbeilegung / Universalschlichtungsstelle</strong
+          ><br />
+          Wir nehmen nicht an Streitbeilegungsverfahren vor einer
+          Verbraucherschlichtungsstelle teil und sind dazu auch nicht
+          verpflichtet.
+        </p>
+
+        <h1>Haftungsausschluss</h1>
+
+        <p>
+          <strong>Haftung für Inhalte:</strong><br />
+          Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für
+          die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir
+          jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7
+          Abs.1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen
+          Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als
+          Diensteanbieter jedoch nicht verpflichtet, übermittelte oder
+          gespeicherte fremde Informationen zu überwachen oder nach Umständen zu
+          forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+          Verpflichtungen zur Entfernung oder Sperrung der Nutzung von
+          Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
+          Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der
+          Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden
+          von entsprechenden Rechtsverletzungen werden wir diese Inhalte
+          umgehend entfernen.
+        </p>
+
+        <p>
+          <strong>Haftung für Links:</strong><br />
+          Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren
+          Inhalte wir keinen Einfluss haben. Deshalb können wir für diese
+          fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der
+          verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der
+          Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der
+          Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige
+          Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine
+          permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne
+          konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei
+          Bekanntwerden von Rechtsverletzungen werden wir derartige Links
+          umgehend entfernen.
+        </p>
+
+        <p>
+          <strong>Urheberrecht:</strong><br />
+          Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen
+          Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung,
+          Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der
+          Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des
+          jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite
+          sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.
+          Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt
+          wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden
+          Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf
+          eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen
+          entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen
+          werden wir derartige Inhalte umgehend entfernen.
+        </p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <img
+            src="./final-Logo.png"
+            alt="D.Service Logo"
+            class="footer-logo"
+          />
+          <p>
+            Ihr zuverlässiger Partner für professionelle
+            Reinigungsdienstleistungen für Privatkunden, Wohnanlagen und
+            Gewerbe.
+          </p>
+        </div>
+
+        <div class="footer-grid">
+          <div class="footer-column">
+            <h3>Unsere Leistungen</h3>
+            <a href="./index.html#leistungen">Treppenhausreinigung</a>
+            <a href="./index.html#leistungen">Büroreinigung</a>
+            <a href="./index.html#leistungen">Gebäudereinigung</a>
+            <a href="./index.html#leistungen">Unterhaltsreinigung</a>
+          </div>
+
+          <div class="footer-column">
+            <h3>Kontakt</h3>
+
+            <p class="footer-contact-item">
+              <i class="fa-solid fa-location-dot footer-icon"></i>
+              <span>Heinrich-Strunk-Straße 64<br />45143 Essen</span>
+            </p>
+
+            <p class="footer-contact-item">
+              <i class="fa-solid fa-phone footer-icon"></i>
+              <span>+49 176 65546014</span>
+            </p>
+
+            <p class="footer-contact-item">
+              <i class="fa-solid fa-envelope footer-icon"></i>
+              <span>info@d-service.online</span>
+            </p>
+          </div>
+
+          <div class="footer-column footer-cta">
+            <h3>Kostenlose Beratung</h3>
+            <p>Fordern Sie jetzt Ihr unverbindliches Angebot an.</p>
+            <a href="./index.html#kontakt" class="footer-btn">Jetzt anfragen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 D.Service. Alle Rechte vorbehalten.</p>
+
+        <div class="footer-legal">
+          <a href="./impressum.html">Impressum</a>
+          <a href="./datenschutz.html">Datenschutz</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

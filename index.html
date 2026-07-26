@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D.Service - Homepage</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      .cookie-banner {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+      }
+
+      .cookie-content {
+        background: #ffffff;
+        max-width: 550px;
+        padding: 35px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .cookie-content h3 {
+        margin-bottom: 15px;
+        color: #102033;
+      }
+
+      .cookie-content p {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 25px;
+      }
+
+      .cookie-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .cookie-buttons button {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      #accept-cookies {
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        color: white;
+      }
+
+      #decline-cookies {
+        background: #e2e8f0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Times New Roman", Times, serif;
+        color: #102033;
+        background: #ffffff;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        width: 100%;
+        height: 75px;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(20px, 4vw, 60px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        height: 100px;
+        width: auto;
+        transition: transform 0.3s ease;
+      }
+
+      .logo:hover {
+        transform: scale(1.06);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: #4a5568;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .nav a:hover {
+        color: #2ea8ff;
+      }
+
+      .kontakt-btn {
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        color: #ffffff !important;
+        padding: 8px 20px;
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.35s ease;
+      }
+
+      .kontakt-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.5),
+          transparent
+        );
+        transition: all 0.6s ease;
+      }
+
+      .kontakt-btn:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 0 20px rgba(46, 168, 255, 0.45),
+          0 12px 35px rgba(37, 99, 235, 0.35);
+      }
+
+      .kontakt-btn:hover::before {
+        left: 120%;
+      }
+
+      .hero {
+        min-height: 100vh;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.82) 42%,
+            rgba(255, 255, 255, 0.35) 100%
+          ),
+          url("img/final-hero-cover.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center right;
+        display: flex;
+        align-items: center;
+        padding: clamp(150px, 18vw, 190px) clamp(20px, 5vw, 60px) 60px;
+      }
+
+      .hero-content {
+        max-width: 760px;
+      }
+
+      .hero h1 {
+        font-size: clamp(34px, 6vw, 58px);
+        line-height: 1.1;
+        font-weight: 900;
+        margin-bottom: 30px;
+      }
+
+      .hero h1 span,
+      .page-section h2 span {
+        color: #2ea8ff;
+      }
+
+      .hero-paragraph p {
+        font-size: clamp(18px, 2.5vw, 22px);
+        line-height: 1.6;
+        color: #4a5568;
+        margin-bottom: 30px;
+      }
+
+      .badges,
+      .buttons {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .badges {
+        margin-bottom: 35px;
+      }
+
+      .badge {
+        background: #eaf8ff;
+        color: #243447;
+        padding: 12px 22px;
+        border-radius: 30px;
+        border: 1px solid #a7e4ff;
+        font-size: 18px;
+      }
+
+      .primary-btn,
+      .secondary-btn,
+      .about-btn,
+      .submit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(14px, 2vw, 20px) clamp(24px, 4vw, 38px);
+        border-radius: 40px;
+        border: 3px solid #2ea8ff;
+        background: #ffffff;
+        color: #102033;
+        font-size: clamp(16px, 2vw, 18px);
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.35s ease;
+        text-align: center;
+      }
+
+      .secondary-btn {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(5px);
+      }
+
+      .primary-btn:hover,
+      .secondary-btn:hover,
+      .about-btn:hover,
+      .submit-btn:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 0 20px rgba(46, 168, 255, 0.35),
+          0 12px 35px rgba(46, 168, 255, 0.22);
+      }
+
+      .page-section {
+        min-height: 100vh;
+        padding: 140px clamp(20px, 4vw, 60px) 100px;
+        background: #ffffff;
+      }
+
+      .page-section:nth-child(even) {
+        background: #f8fbff;
+      }
+
+      .section-container {
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      .section-label {
+        color: #2ea8ff;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 1px;
+        display: inline-block;
+        margin-bottom: 25px;
+      }
+
+      .page-section h2 {
+        font-size: clamp(38px, 5vw, 60px);
+        line-height: 1.1;
+        margin-bottom: 30px;
+      }
+
+      .section-text,
+      .page-section p {
+        font-size: clamp(18px, 2vw, 21px);
+        line-height: 1.8;
+        color: #64748b;
+        max-width: 900px;
+      }
+
+      .services-grid {
+        margin-top: 70px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .service-card {
+        min-width: 0;
+        min-height: clamp(300px, 26vw, 380px);
+        perspective: 1200px;
+        cursor: pointer;
+      }
+
+      .service-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: inherit;
+        border-radius: 24px;
+        transition: transform 0.7s ease;
+        transform-style: preserve-3d;
+        box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14);
+      }
+
+      .service-card.is-flipped .service-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .service-front,
+      .service-back {
+        position: absolute;
+        inset: 0;
+        border-radius: 24px;
+        overflow: hidden;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transform-style: preserve-3d;
+      }
+
+      .service-front {
+        background: #102033;
+        transform: rotateY(0deg);
+      }
+
+      .service-front img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .service-front::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(3, 10, 20, 0.86) 0%,
+          rgba(3, 10, 20, 0.52) 45%,
+          rgba(3, 10, 20, 0.12) 100%
+        );
+      }
+
+      .service-front-content {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        padding: clamp(22px, 2.5vw, 34px);
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        min-height: 58%;
+      }
+
+      .service-front h3,
+      .service-back h3 {
+        font-size: clamp(24px, 2.1vw, 32px);
+        line-height: 1.15;
+        margin-bottom: 12px;
+        hyphens: auto;
+        overflow-wrap: break-word;
+      }
+
+      .service-front p {
+        font-size: clamp(16px, 1.3vw, 18px);
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.88);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .more-link {
+        margin-top: auto;
+        color: #38bdf8;
+        font-weight: 800;
+        font-size: clamp(15px, 1.2vw, 17px);
+        text-decoration: none;
+        cursor: pointer;
+        width: fit-content;
+        padding-top: 16px;
+
+        background: transparent;
+        border: none;
+        outline: none;
+        box-shadow: none;
+        font-family: inherit;
+      }
+
+      .service-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(135deg, #2563eb, #38bdf8);
+        color: #ffffff;
+        padding: clamp(24px, 3vw, 38px);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .service-back p {
+        color: rgba(255, 255, 255, 0.92);
+        font-size: clamp(16px, 1.25vw, 18px);
+        line-height: 1.65;
+        margin-bottom: 24px;
+        display: -webkit-box;
+        -webkit-line-clamp: 6;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .request-link {
+        margin-top: auto;
+        width: fit-content;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 22px;
+        border-radius: 32px;
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .request-link:hover {
+        background: rgba(255, 255, 255, 0.32);
+        transform: translateY(-3px);
+      }
+
+      .services-note {
+        margin: 35px auto 0;
+        text-align: center;
+        font-size: 16px;
+        color: #64748b;
+      }
+
+      .services-cta {
+        margin-top: 45px;
+        text-align: center;
+      }
+
+      .services-cta p {
+        margin: 0 auto 14px;
+      }
+
+      .services-cta a {
+        color: #2563eb;
+        font-weight: 800;
+        font-size: 19px;
+        text-decoration: none;
+      }
+
+      .about-container {
+        max-width: 1350px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: center;
+      }
+
+      .about-image img {
+        width: 100%;
+        min-height: 650px;
+        border-radius: 32px;
+        object-fit: cover;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+      }
+
+      .about-content h2 {
+        font-size: clamp(40px, 5vw, 62px);
+        line-height: 1.1;
+        margin-bottom: 30px;
+      }
+
+      .about-text {
+        font-size: 20px;
+        line-height: 1.9;
+        color: #64748b;
+        margin-bottom: 28px;
+      }
+
+      .about-features {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .about-feature {
+        background: #ffffff;
+        padding: 18px 22px;
+        border-radius: 18px;
+        border: 1px solid #dbeafe;
+        font-weight: 700;
+        box-shadow: 0 8px 25px rgba(46, 168, 255, 0.08);
+      }
+
+      .about-btn {
+        margin-top: 45px;
+      }
+
+      .kontakt-section {
+        background: #f8fbff;
+      }
+
+      .kontakt-container {
+        max-width: 1300px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 60px;
+        align-items: start;
+      }
+
+      .kontakt-info h2 {
+        font-size: clamp(38px, 5vw, 58px);
+        line-height: 1.1;
+        margin-bottom: 25px;
+      }
+
+      .kontakt-box,
+      .kontakt-formular {
+        background: #ffffff;
+        border: 1px solid #dbeafe;
+        box-shadow: 0 10px 30px rgba(46, 168, 255, 0.08);
+      }
+
+      .kontakt-box {
+        margin-top: 40px;
+        padding: 30px;
+        border-radius: 24px;
+      }
+
+      .kontakt-box h3 {
+        margin-bottom: 15px;
+        font-size: 24px;
+      }
+
+      .kontakt-formular {
+        padding: 35px;
+        border-radius: 28px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group.full {
+        grid-column: 1 / -1;
+      }
+
+      .form-group label {
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        padding: 16px;
+        border-radius: 14px;
+        border: 1px solid #d7e3f0;
+        font-size: 16px;
+        font-family: inherit;
+      }
+
+      .form-group textarea {
+        min-height: 160px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        margin-top: 25px;
+        width: 100%;
+      }
+      .pflichtangaben,
+      .datenschutzhinweis {
+        text-align: center;
+        width: 100%;
+        color: #94a3b8;
+        font-size: 13px;
+      }
+      .kontakt-formular {
+        text-align: center;
+      }
+
+      .pflichtangaben {
+        margin: 20px 0;
+        color: #64748b;
+        font-size: 15px;
+      }
+
+      .datenschutzhinweis {
+        margin-top: 15px;
+      }
+
+      .datenschutzhinweis p {
+        margin: 0;
+        color: #64748b;
+        font-size: 15px;
+      }
+
+      .datenschutzhinweis a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .site-footer {
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        background: #102033;
+        color: #dbeafe;
+        padding: 80px clamp(20px, 4vw, 60px) 0;
+      }
+
+      .footer-container {
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+      .footer-column h3,
+      .footer-brand p,
+      .footer-column a,
+      .footer-column p,
+      .footer-bottom p,
+      .footer-legal a {
+        letter-spacing: 0.2px;
+      }
+      .footer-brand {
+        margin-bottom: 55px;
+      }
+
+      .footer-logo {
+        height: 150px;
+        width: auto;
+        margin-bottom: 15px;
+      }
+
+      .footer-brand p {
+        max-width: 700px;
+        color: #cbd5e1;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 60px;
+        padding-bottom: 70px;
+      }
+
+      .footer-column h3 {
+        font-size: 20px;
+        margin-bottom: 18px;
+        font-weight: 700;
+      }
+
+      .footer-column a,
+      .footer-column p {
+        display: block;
+        color: #cbd5e1;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.9;
+        text-decoration: none;
+        margin-bottom: 10px;
+      }
+
+      .footer-brand p {
+        font-weight: 400;
+      }
+
+      .footer-column a:hover {
+        color: #38bdf8;
+      }
+
+      .footer-btn {
+        display: inline-flex !important;
+        width: fit-content;
+        margin-top: 15px;
+        padding: 14px 28px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        color: #ffffff !important;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(219, 234, 254, 0.18);
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 28px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+
+      .footer-bottom p {
+        color: #94a3b8;
+        font-size: 13px;
+      }
+
+      .footer-legal {
+        display: flex;
+        gap: 32px;
+      }
+
+      .footer-legal a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 13px;
+      }
+
+      .footer-legal a:hover {
+        color: #38bdf8;
+      }
+      .footer-contact-item {
+        display: flex !important;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .footer-icon {
+        width: 22px;
+        min-width: 22px;
+        height: 22px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 16px;
+        line-height: 1;
+        color: #38bdf8;
+      }
+
+      @media (max-width: 1200px) {
+        .services-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 1000px) {
+        .about-container,
+        .kontakt-container {
+          grid-template-columns: 1fr;
+        }
+
+        .about-image img {
+          min-height: 420px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          height: 70px;
+          padding: 0 20px;
+        }
+
+        .logo {
+          height: 55px;
+          width: auto;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .hero {
+    min-height: auto;
+    padding-top: 130px;
+    background-position: center center;
+    background-size: cover;
+}
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.15;
+}
+
+.hero-paragraph p {
+    font-size: 18px;
+}
+        .badges,
+        .buttons {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+          width: 100%;
+          max-width: none;
+          padding: 18px;
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .service-card {
+          min-height: 340px;
+        }
+
+        .form-grid,
+        .about-features {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .footer-legal {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="apple-icon-180x180.png"
+    />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+
+  <body>
+    <div id="cookie-banner" class="cookie-banner">
+      <div class="cookie-content">
+        <h3>🍪 Cookie-Hinweis</h3>
+        <p>
+          Diese Website verwendet Cookies, um die Benutzerfreundlichkeit zu
+          verbessern. Mit Klick auf „Akzeptieren" stimmen Sie der Verwendung von
+          Cookies zu.
+        </p>
+
+        <div class="cookie-buttons">
+          <button id="accept-cookies">Akzeptieren</button>
+          <button id="decline-cookies">Ablehnen</button>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <div class="logo-container">
+        <img class="logo" src="Logos/final-Logo.png" alt="D.Service Logo" />
+      </div>
+
+      <nav class="nav">
+        <a href="#leistungen">Unsere Leistungen</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="impressum.html">Impressum</a>
+        <a class="kontakt-btn" href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Präzision in jeder Reinigung für <span>Privat & Gewerbe</span></h1>
+        <div class="hero-paragraph">
+          <p>
+            Entdecken Sie die Welt der professionellen Reinigung mit D.Service –
+            Ihrem Partner für makellose Sauberkeit in allen Bereichen.
+          </p>
+        </div>
+
+        <div class="badges">
+          <div class="badge">✓ Kostenlose Beratung</div>
+          <div class="badge">✓ 100% unverbindlich</div>
+        </div>
+
+        <div class="buttons">
+          <a class="primary-btn" href="#kontakt"
+            >Beratungstermin vereinbaren →</a
+          >
+          <a class="secondary-btn" href="#leistungen">Unsere Leistungen →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="leistungen" class="page-section">
+      <div class="section-container">
+        <span class="section-label">Unsere Leistungen</span>
+        <h2>Professionelle Reinigungslösungen <span>für jeden Bedarf</span></h2>
+        <p class="section-text">
+          D.Service bietet zuverlässige und hochwertige
+          Reinigungsdienstleistungen für Unternehmen, Wohnanlagen und
+          Privathaushalte.
+        </p>
+
+        <div class="services-grid">
+          <article class="service-card" data-flip-card>
+            <div class="service-card-inner">
+              <div class="service-front">
+                <img
+                  src="img/treppenhausreinigung.png"
+                  alt="Treppenhausreinigung"
+                />
+                <div class="service-front-content">
+                  <h3>Treppenhausreinigung</h3>
+                  <p>
+                    Saubere Treppenhäuser, Eingangsbereiche und Handläufe für
+                    einen gepflegten ersten Eindruck.
+                  </p>
+                  <button type="button" class="more-link">
+                    Mehr erfahren →
+                  </button>
+                </div>
+              </div>
+              <div class="service-back">
+                <h3>Treppenhausreinigung</h3>
+                <p>
+                  Wir reinigen Treppen, Geländer, Eingangsbereiche,
+                  Briefkastenanlagen und Gemeinschaftsflächen gründlich,
+                  zuverlässig und nach einem klar abgestimmten Reinigungsplan.
+                </p>
+                <a href="#kontakt" class="request-link">Jetzt Anfragen →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card" data-flip-card>
+            <div class="service-card-inner">
+              <div class="service-front">
+                <img src="img/bueroreinigung.png" alt="Büroreinigung" />
+                <div class="service-front-content">
+                  <h3>Büroreinigung</h3>
+                  <p>
+                    Professionelle Reinigung von Büroräumen, Arbeitsplätzen,
+                    Küchen und Sanitärbereichen.
+                  </p>
+                  <button type="button" class="more-link">
+                    Mehr erfahren →
+                  </button>
+                </div>
+              </div>
+              <div class="service-back">
+                <h3>Büroreinigung</h3>
+                <p>
+                  Wir sorgen für saubere Arbeitsplätze, hygienische Küchen,
+                  gepflegte Konferenzräume, Empfangsbereiche und Sanitäranlagen
+                  – regelmäßig oder nach individuellem Bedarf.
+                </p>
+                <a href="#kontakt" class="request-link">Jetzt Anfragen →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card" data-flip-card>
+            <div class="service-card-inner">
+              <div class="service-front">
+                <img src="img/gebaeudereinigung.jpg" alt="Gebäudereinigung" />
+                <div class="service-front-content">
+                  <h3>Gebäudereinigung</h3>
+                  <p>
+                    Umfassende Reinigungslösungen für kleine und große Objekte.
+                  </p>
+                  <button type="button" class="more-link">
+                    Mehr erfahren →
+                  </button>
+                </div>
+              </div>
+              <div class="service-back">
+                <h3>Gebäudereinigung</h3>
+                <p>
+                  Von Wohnanlagen bis Gewerbeobjekten entwickeln wir passende
+                  Reinigungskonzepte für dauerhaft gepflegte Gebäude, klare
+                  Abläufe und verlässliche Ergebnisse.
+                </p>
+                <a href="#kontakt" class="request-link">Jetzt Anfragen →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card" data-flip-card>
+            <div class="service-card-inner">
+              <div class="service-front">
+                <img
+                  src="img/unterhaltsreinigung.png"
+                  alt="Unterhaltsreinigung"
+                />
+                <div class="service-front-content">
+                  <h3>Unterhaltsreinigung</h3>
+                  <p>
+                    Regelmäßige Reinigung für dauerhaft gepflegte
+                    Räumlichkeiten.
+                  </p>
+                  <button type="button" class="more-link">
+                    Mehr erfahren →
+                  </button>
+                </div>
+              </div>
+              <div class="service-back">
+                <h3>Unterhaltsreinigung</h3>
+                <p>
+                  Wiederkehrende Reinigungsleistungen nach Ihren Anforderungen –
+                  flexibel, zuverlässig und individuell auf Ihr Objekt, Ihre
+                  Nutzungszeiten und Ihre Standards abgestimmt.
+                </p>
+                <a href="#kontakt" class="request-link">Jetzt Anfragen →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="services-note">Klicken Sie auf eine Karte für mehr Details</p>
+        <div class="services-cta">
+          <p>Sie benötigen eine individuelle Lösung?</p>
+          <a href="#kontakt"
+            >Kontaktieren Sie uns für ein maßgeschneidertes Angebot →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="ueber-uns" class="page-section">
+      <div class="about-container">
+        <div class="about-image">
+          <img src="img/Cover_1" alt="D.Service Reinigungsteam" />
+        </div>
+
+        <div class="about-content">
+          <span class="section-label">Über uns</span>
+          <h2>
+            Anspruch zur Sauberkeit mit <span>Präzision & Vertrauen</span>
+          </h2>
+          <p class="about-text">
+            D.Service steht für professionelle, gründliche und zuverlässige
+            Reinigungsdienstleistungen für Privat- und Gewerbekunden.
+          </p>
+          <p class="about-text">
+            Unser Anspruch ist höchste Qualität, transparente Kommunikation und
+            langfristige Kundenzufriedenheit. Wir arbeiten sorgfältig, effizient
+            und mit Liebe zum Detail.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feature">✓ Zuverlässige Termine</div>
+            <div class="about-feature">✓ Professionelle Reinigung</div>
+            <div class="about-feature">✓ Faire & transparente Preise</div>
+            <div class="about-feature">✓ Privat & Gewerbe</div>
+          </div>
+
+          <a class="about-btn" href="#kontakt">Kostenlose Beratung →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="page-section kontakt-section">
+      <div class="kontakt-container">
+        <div class="kontakt-info">
+          <span class="section-label">Kontakt</span>
+          <h2>Jetzt kostenlose Beratung anfordern</h2>
+          <p>
+            Schildern Sie uns Ihr Anliegen. Wir melden uns schnellstmöglich mit
+            einem passenden und unverbindlichen Angebot.
+          </p>
+
+          <div class="kontakt-box">
+            <h3>Direkter Kontakt</h3>
+            <p>Telefon: +49 176 65546014</p>
+            <p>E-Mail: info@d-service.online</p>
+          </div>
+        </div>
+
+        <form
+          class="kontakt-formular"
+          action="https://formspree.io/f/mpqevnng"
+          method="POST"
+        >
+          <input type="hidden" name="_next" value="danke.html" />
+          <input
+            type="hidden"
+            name="_subject"
+            value="Neue Beratungsanfrage - D.Service"
+          />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Vor- und Nachname *</label>
+              <input id="name" name="name" type="text" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-Mail *</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="telefon">Telefon *</label>
+              <input id="telefon" name="telefon" type="tel" required />
+            </div>
+
+            <div class="form-group">
+              <label for="firma">Firma</label>
+              <input id="firma" name="firma" type="text" />
+            </div>
+
+            <div class="form-group full">
+              <label for="nachricht">Ihr Anliegen *</label>
+              <textarea id="nachricht" name="nachricht" required></textarea>
+            </div>
+          </div>
+          <div class="pflichtangaben">
+            Die mit * gekennzeichneten Felder sind Pflichtangaben.
+          </div>
+          <button class="submit-btn" type="submit">Anfrage senden →</button>
+          <div class="datenschutzhinweis">
+            <p>
+              Mit dem Absenden des Formulars stimmen Sie unserer
+              <a href="datenschutz.html">Datenschutzrichtlinie</a> zu.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <img
+            src="Logos/final-Logo.png"
+            alt="D.Service Logo"
+            class="footer-logo"
+          />
+          <p>
+            Ihr zuverlässiger Partner für professionelle
+            Reinigungsdienstleistungen für Privatkunden, Wohnanlagen und
+            Gewerbe.
+          </p>
+        </div>
+
+        <div class="footer-grid">
+          <div class="footer-column">
+            <h3>Unsere Leistungen</h3>
+            <a href="#leistungen">Treppenhausreinigung</a>
+            <a href="#leistungen">Büroreinigung</a>
+            <a href="#leistungen">Gebäudereinigung</a>
+            <a href="#leistungen">Unterhaltsreinigung</a>
+          </div>
+
+          <div class="footer-column">
+            <h3>Kontakt</h3>
+
+            <p class="footer-contact-item">
+              <i class="fa-solid fa-location-dot footer-icon"></i>
+              <span>Heinrich-Strunk-Straße 64<br />45143 Essen</span>
+            </p>
+
+            <p class="footer-contact-item">
+              <i class="fa-solid fa-phone footer-icon"></i>
+              <span>+49 176 65546014</span>
+            </p>
+
+            <p class="footer-contact-item">
+              <i class="fa-solid fa-envelope footer-icon"></i>
+              <span>info@d-service.online</span>
+            </p>
+          </div>
+
+          <div class="footer-column footer-cta">
+            <h3>Kostenlose Beratung</h3>
+            <p>Fordern Sie jetzt Ihr unverbindliches Angebot an.</p>
+            <a href="#kontakt" class="footer-btn">Jetzt anfragen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 D.Service. Alle Rechte vorbehalten.</p>
+
+        <div class="footer-legal">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutzrichtlinien</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const serviceCards = document.querySelectorAll("[data-flip-card]");
+
+      serviceCards.forEach((card) => {
+        card.addEventListener("click", (event) => {
+          const requestLink = event.target.closest(".request-link");
+
+          if (requestLink) {
+            return;
+          }
+
+          serviceCards.forEach((otherCard) => {
+            if (otherCard !== card) {
+              otherCard.classList.remove("is-flipped");
+            }
+          });
+
+          card.classList.toggle("is-flipped");
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest("[data-flip-card]")) {
+          serviceCards.forEach((card) => card.classList.remove("is-flipped"));
+        }
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        const banner = document.getElementById("cookie-banner");
+
+        if (localStorage.getItem("cookieConsent")) {
+          banner.style.display = "none";
+        }
+
+        document
+          .getElementById("accept-cookies")
+          .addEventListener("click", function () {
+            localStorage.setItem("cookieConsent", "accepted");
+            banner.style.display = "none";
+          });
+
+        document
+          .getElementById("decline-cookies")
+          .addEventListener("click", function () {
+            localStorage.setItem("cookieConsent", "declined");
+            banner.style.display = "none";
+          });
+      });
+    </script>
+  </body>
+</html>
